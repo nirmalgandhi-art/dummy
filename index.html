@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNOM IDE B.Com (A25 Batch) – Classic Study Exam & Arrear Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3ede2;
+      --surface: #fbf8f1;
+      --surface-2: #efe7d8;
+      --border: #d5c6ae;
+      --border-strong: #b8a384;
+      --text: #2b2118;
+      --muted: #6b5b4b;
+      --accent: #7c2d12;
+      --accent-hover: #5a1f0b;
+      --success: #2f5d3a;
+      --warn: #9a5b13;
+      --danger: #991b1b;
+      --badge-bg: rgba(124, 45, 18, 0.10);
+      --shadow: 0 2px 10px rgba(43, 33, 24, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "EB Garamond", Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(124, 45, 18, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.6;
+      padding: 24px 20px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 28px;
+      background: linear-gradient(180deg, #fcf9f2 0%, #f1e8d8 100%);
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--accent);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-style: italic;
+      margin-top: 5px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button, select, input[type="text"] {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 0.98rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      transition: all 0.18s ease;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fbf8f1;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+      color: #fbf8f1;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      font-size: 0.94rem;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 8px;
+      background: var(--warn);
+    }
+    .status-dot.ok { background: var(--success); }
+    .status-dot.err { background: var(--danger); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.42fr 1.08fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 1.06rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px double var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: "Courier Prime", "Courier New", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: var(--badge-bg);
+      color: var(--accent);
+      border: 1px solid rgba(124, 45, 18, 0.22);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge.warn { background: rgba(154, 91, 19, 0.12); color: var(--warn); border-color: rgba(154, 91, 19, 0.25); }
+    .badge.success { background: rgba(47, 93, 58, 0.12); color: var(--success); border-color: rgba(47, 93, 58, 0.25); }
+    .badge.danger { background: rgba(153, 27, 27, 0.12); color: var(--danger); border-color: rgba(153, 27, 27, 0.25); }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .t-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 5px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .t-box .label {
+      font-family: "Courier Prime", "Courier New", monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .t-box .val {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 1.0rem;
+      font-weight: 700;
+      margin: 5px 0 6px;
+      color: var(--accent);
+    }
+
+    .t-box .desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-row input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .feed-list {
+      list-style: none;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .feed-item {
+      padding: 13px 15px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+
+    .feed-item.highlight {
+      border-left: 3px solid var(--accent);
+      background: #f7efe2;
+    }
+
+    .feed-item a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .feed-item a:hover { text-decoration: underline; }
+
+    .feed-meta {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .portal-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+
+    .portal-link:hover {
+      border-color: var(--accent);
+      background: #f7efe2;
+      transform: translateY(-1px);
+    }
+
+    .portal-link span.sub {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .resource-highlight {
+      border-left: 3px solid var(--success);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      margin-top: 5px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checklist-item.done label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .arrear-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .arrear-form input {
+      flex: 1;
+    }
+
+    .arrear-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+    }
+
+    .arrear-row.cleared {
+      opacity: 0.65;
+    }
+
+    .arrear-row.cleared .arrear-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .arrear-code {
+      display: inline-block;
+      font-family: "Courier Prime", "Courier New", monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(154, 91, 19, 0.14);
+      color: var(--warn);
+      border: 1px solid rgba(154, 91, 19, 0.28);
+      margin-right: 6px;
+    }
+
+    .arrear-sub {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .small-btn {
+      padding: 4px 9px;
+      font-size: 0.82rem;
+    }
+
+    .note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-style: italic;
+      margin-top: 14px;
+      padding: 16px 0 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .semester-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 14px;
+    }
+
+    .semester-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 14px;
+    }
+
+    .semester-box h3 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 9px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .paper-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .paper-table th, .paper-table td {
+      text-align: left;
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .paper-table th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .paper-code {
+      white-space: nowrap;
+      font-family: "Courier Prime", "Courier New", monospace;
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .source-note {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-style: italic;
+      margin-top: 12px;
+    }
+
+    code {
+      font-family: "Courier Prime", "Courier New", monospace;
+      font-size: 0.88em;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>UNOM IDE – B.Com (A25 Batch) Auto-Update Tracker</h1>
+        <p>Institute of Distance Education, University of Madras (Chennai) • Tracking Arrears: <strong>URZ1A, UCZ2A, UCZ2B</strong> + Semesters III–VI</p>
+      </div>
+      <div class="controls">
+        <select id="refreshInterval" title="Auto-refresh interval">
+          <option value="900000">Auto-refresh: 15 min</option>
+          <option value="1800000" selected>Auto-refresh: 30 min</option>
+          <option value="3600000">Auto-refresh: 60 min</option>
+          <option value="0">Auto-refresh: Off</option>
+        </select>
+        <button class="primary" id="refreshBtn">Check Updates Now</button>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <div>
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Initializing live check against ideunom.ac.in...</span>
+      </div>
+      <div id="lastChecked" style="color: var(--muted);">Last checked: —</div>
+    </div>
+
+    <!-- Key Schedule Overview -->
+    <div class="timeline">
+      <div class="t-box">
+        <div class="label">Pending Arrear Papers</div>
+        <div class="val">3 Papers (URZ1A, UCZ2A, UCZ2B)</div>
+        <div class="desc">1 paper from Sem 1 (Business Economics) &amp; 2 papers from Sem 2 (Adv. Fin. Acc. &amp; POM).</div>
+      </div>
+      <div class="t-box">
+        <div class="label">July 2026 Exam Results</div>
+        <div class="val">Published 04 Dec 2026</div>
+        <div class="desc">Check Revaluation window (7–14 days). Note: Still register for the next exam; don't wait for RV outcome.</div>
+      </div>
+      <div class="t-box">
+        <div class="label">Next Exam Sitting</div>
+        <div class="val">Dec 2026 / Jun 2027 Cycle</div>
+        <div class="desc">Register eligible arrears with the applicable regular semester papers when the June 2027 notification opens.</div>
+      </div>
+      <div class="t-box">
+        <div class="label">Mandatory Eligibility</div>
+        <div class="val">2nd Year Fee + Assignments</div>
+        <div class="desc">A25 II Year tuition fee &amp; online internal assignments for Sem 3 &amp; 4 are compulsory.</div>
+      </div>
+    </div>
+
+    <!-- B.Com General paper directory -->
+    <div class="card">
+      <h2>
+        <span>B.Com General – Semester III to VI Paper Directory</span>
+        <span class="badge">A25 Reference</span>
+      </h2>
+      <p class="note" style="margin: -4px 0 14px;">
+        Paper names and codes transcribed from the University of Madras IDE UG B.Com General timetable.
+        This is a subject directory, not a June 2027 date sheet.
+      </p>
+      <div class="semester-grid">
+        <section class="semester-box">
+          <h3>Semester III</h3>
+          <table class="paper-table">
+            <thead><tr><th>Paper</th><th>Subject</th><th>Code</th></tr></thead>
+            <tbody>
+              <tr><td>V</td><td>Corporate Accounting – I</td><td class="paper-code">UCZ3A</td></tr>
+              <tr><td>VI</td><td>Business Laws</td><td class="paper-code">UCZ3B</td></tr>
+              <tr><td>VII</td><td>Banking Theory, Law &amp; Practice</td><td class="paper-code">UCZ3C</td></tr>
+              <tr><td>Allied III</td><td>Business Statistics &amp; Operation Research – I</td><td class="paper-code">URZ3A</td></tr>
+              <tr><td>NME I</td><td>Indian Constitution</td><td class="paper-code">UNZ3A</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="semester-box">
+          <h3>Semester IV</h3>
+          <table class="paper-table">
+            <thead><tr><th>Paper</th><th>Subject</th><th>Code</th></tr></thead>
+            <tbody>
+              <tr><td>VIII</td><td>Corporate Accounting – II</td><td class="paper-code">UCZ4A</td></tr>
+              <tr><td>IX</td><td>Company Law</td><td class="paper-code">UCZ4B</td></tr>
+              <tr><td>X</td><td>Financial Services</td><td class="paper-code">UCZ4C</td></tr>
+              <tr><td>Elective I</td><td>Business Statistics &amp; Operation Research – II</td><td class="paper-code">UEZ4A</td></tr>
+              <tr><td>NME II</td><td>Basics of Psychology</td><td class="paper-code">UNZ4A</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="semester-box">
+          <h3>Semester V</h3>
+          <table class="paper-table">
+            <thead><tr><th>Paper</th><th>Subject</th><th>Code</th></tr></thead>
+            <tbody>
+              <tr><td>XI</td><td>Cost Accounting</td><td class="paper-code">UCZ5A</td></tr>
+              <tr><td>XII</td><td>Practical Auditing</td><td class="paper-code">UCZ5B</td></tr>
+              <tr><td>XIII</td><td>Financial Management</td><td class="paper-code">UCZ5C</td></tr>
+              <tr><td>Elective II</td><td>Marketing Management</td><td class="paper-code">UEZ5A</td></tr>
+              <tr><td>Part IV</td><td>Environmental Studies</td><td class="paper-code">UES5A</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="semester-box">
+          <h3>Semester VI</h3>
+          <table class="paper-table">
+            <thead><tr><th>Paper</th><th>Subject</th><th>Code</th></tr></thead>
+            <tbody>
+              <tr><td>XIV</td><td>Management Accounting</td><td class="paper-code">UCZ6A</td></tr>
+              <tr><td>XV</td><td>Business Taxation</td><td class="paper-code">UCZ6B</td></tr>
+              <tr><td>XVI</td><td>Entrepreneurial Development</td><td class="paper-code">UCZ6C</td></tr>
+              <tr><td>Elective III</td><td>Portfolio Management</td><td class="paper-code">UEZ6A</td></tr>
+              <tr><td>Part IV</td><td>Value Education</td><td class="paper-code">UVE6A</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+      <p class="source-note">
+        Official source: IDE UG B.Com General timetable PDF (December 2025 / June 2026 examination cycle).
+        Verify elective and non-major elective applicability against your A25 registration/record before applying.
+        June 2027 examination dates and registration fees are not yet confirmed here.
+      </p>
+    </div>
+
+    <div class="grid">
+      <!-- Left Column: Live Auto-Updating Feed -->
+      <div>
+        <div class="card">
+          <h2>
+            <span>Live UNOM IDE Announcements</span>
+            <span class="badge" id="feedCount">Loading...</span>
+          </h2>
+          <div class="filter-row">
+            <input type="text" id="searchInput" placeholder="Filter notices (e.g., A25, B.Com, Revaluation, URZ1A, Timetable)..." />
+            <button id="relevantOnlyBtn" title="Toggle relevant notices only">Relevant Only: OFF</button>
+          </div>
+          <ul class="feed-list" id="feedList">
+            <li class="feed-item">Fetching latest notices from <strong>ideunom.ac.in</strong>...</li>
+          </ul>
+          <p class="note">
+            * Auto-fetches from <code>ideunom.ac.in</code> via CORS-safe public proxies and caches the latest results locally in your browser.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Study Resources + Arrears + Official Portals + Checklist -->
+      <div>
+        <!-- Dedicated Question Papers & Books Download Card -->
+        <div class="card">
+          <h2>
+            <span>Question Papers &amp; Book Downloads</span>
+            <span class="badge success">Official Links</span>
+          </h2>
+          <div class="portal-grid">
+            <a class="portal-link resource-highlight" href="https://www.unom.ac.in/webportal/uploads/library/mul/question.html" target="_blank" rel="noopener">
+              <div>Previous Year Question Papers (IDE)<span class="sub">UNOM Library Archive • Select Distance Education [IDE] &amp; enter subject code (e.g., URZ1A, UCZ2A, UCZ2B)</span></div>
+              <span>↗</span>
+            </a>
+            <a class="portal-link resource-highlight" href="http://ideunom.ac.in/Book/menu.asp" target="_blank" rel="noopener">
+              <div>IDE Online Study Materials / E-Books<span class="sub">Official PDF Books for A25 Batch (Login with Enrolment No.)</span></div>
+              <span>↗</span>
+            </a>
+            <a class="portal-link resource-highlight" href="http://ideunom.ac.in/pdf/LSS_BOOK_AVAILABILITY.pdf" target="_blank" rel="noopener">
+              <div>LSS Printed Book Availability List (PDF)<span class="sub">Check B.Com General English/Tamil medium printed book stock before visiting Chepauk</span></div>
+              <span>↗</span>
+            </a>
+            <a class="portal-link resource-highlight" href="https://www.unom.ac.in/index.php?route=examinations/cbcsugcode" target="_blank" rel="noopener">
+              <div>CBCS UG Subject Code Reference<span class="sub">Official University of Madras subject codes for searching question papers</span></div>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>My Arrear Papers (Sem 1 &amp; 2)</span>
+            <span class="badge warn" id="arrearCount">3 Pending</span>
+          </h2>
+          <div class="arrear-form">
+            <input type="text" id="arrearInput" placeholder="Add another paper code & name..." />
+            <button class="primary" id="addArrearBtn">Add</button>
+          </div>
+          <div id="arrearList"></div>
+          <p class="note">Pre-loaded with your 3 arrear papers. Changes save automatically in your browser.</p>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>Official UNOM IDE Portals</span>
+            <button class="small-btn" id="openAllBtn">Open Key Portals</button>
+          </h2>
+          <div class="portal-grid">
+            <a class="portal-link" href="http://www.ideunom.ac.in/" target="_blank" rel="noopener">
+              <div>IDE Main Homepage<span class="sub">Latest news marquee, revaluation &amp; exam circulars</span></div>
+              <span>↗</span>
+            </a>
+            <a class="portal-link" href="http://ideunom.ac.in/announcement.php" target="_blank" rel="noopener">
+              <div>IDE Announcements Page<span class="sub">Tuition fees, PCP schedules &amp; notifications</span></div>
+              <span>↗</span>
+            </a>
+            <a class="portal-link" href="https://exam.unom.ac.in/idedata/idetimetableug.asp" target="_blank" rel="noopener">
+              <div>UG Examination Timetable (B.Com)<span class="sub">Check dates for arrears and Semesters 3–6</span></div>
+              <span>↗</span>
+            </a>
+            <a class="portal-link" href="https://exam.unom.ac.in/ideugexam/login.asp" target="_blank" rel="noopener">
+              <div>UG Exam &amp; Arrear Registration<span class="sub">Apply for eligible regular papers + URZ1A, UCZ2A, UCZ2B</span></div>
+              <span>↗</span>
+            </a>
+            <a class="portal-link" href="https://egovernance.unom.ac.in/iderslt/" target="_blank" rel="noopener">
+              <div>IDE Results Portal<span class="sub">Check Dec 2025 / June 2026 &amp; revaluation results</span></div>
+              <span>↗</span>
+            </a>
+            <a class="portal-link" href="http://www.ideunom.ac.in/mcq/" target="_blank" rel="noopener">
+              <div>Online Internal Assignments (MCQ)<span class="sub">Compulsory 25-mark internal assessment portal</span></div>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>A25 Batch Action Checklist</span>
+            <span class="badge success" id="checkProgress">0/5</span>
+          </h2>
+          <div id="checklist"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      UNOM IDE B.Com (A25 Batch) Personal Auto-Update Dashboard • Office: IDE Building, Chepauk, Chennai – 600005 (Mon–Fri, 10:00 AM – 5:30 PM)
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      CACHE: "unom_ide_feed_cache_v2",
+      ARREARS: "unom_ide_arrears_v2",
+      CHECKLIST: "unom_ide_checklist_v2"
+    };
+
+    const KEYWORDS = [
+      "a25", "b.com", "bcom", "ug", "arrear", "revaluation", "retotalling",
+      "urz1a", "ucz2a", "ucz2b", "ucz3a", "ucz4a",
+      "december 2026", "dec 2026", "june 2027", "time table", "timetable",
+      "registration", "hall ticket", "assignment", "tuition", "result", "iii sem", "iv sem", "semester"
+    ];
+
+    const DEFAULT_ARREARS = [
+      { code: "URZ1A", name: "Business Economics", meta: "Sem 1 • Allied Subject – I", cleared: false },
+      { code: "UCZ2A", name: "Advanced Financial Accounting", meta: "Sem 2 • Core Paper – III", cleared: false },
+      { code: "UCZ2B", name: "Principles of Management", meta: "Sem 2 • Core Paper – IV", cleared: false }
+    ];
+
+    const DEFAULT_FALLBACK_NOTICES = [
+      {
+        text: "IDE - UG / PG / MBA / MCA / DIPLOMA / CERTIFICATE EXAMINATIONS - DECEMBER 2025 / JUNE 2026 EXAMINATION RESULTS PUBLISHED ON 04-12-2026.",
+        url: "https://egovernance.unom.ac.in/iderslt/",
+        source: "Baseline (04 Dec 2026)"
+      },
+      {
+        text: "ONLINE TUITION FEE PAYMENT A25 [II Year] & A24 [III Year] WITHOUT PENALTY WAS 15.08.2026. Students who have paid their Tuition Fee alone will be permitted to appear for the Examinations.",
+        url: "http://www.ideunom.ac.in/",
+        source: "Baseline"
+      },
+      {
+        text: "Check UG Examination Time Table & Online Registration Portal regularly for December 2026 / June 2027 Sem 3, Sem 4 & Arrear Exam Notifications (URZ1A, UCZ2A, UCZ2B).",
+        url: "https://exam.unom.ac.in/idedata/idetimetableug.asp",
+        source: "Baseline"
+      }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      { id: "c1", text: "Check marks in URZ1A, UCZ2A & UCZ2B and apply for Revaluation if close to pass mark (within 7–14 days)", done: false },
+      { id: "c2", text: "Confirm A25 Batch 2nd Year Tuition Fee is paid (required before exam portal opens)", done: false },
+      { id: "c3", text: "When registration opens, select eligible semester papers and arrears URZ1A, UCZ2A, UCZ2B", done: false },
+      { id: "c4", text: "Complete Compulsory Online Internal Assignments for Sem 3 & Sem 4 on ideunom.ac.in/mcq/", done: false },
+      { id: "c5", text: "Download Hall Ticket & UG Timetable from exam.unom.ac.in before weekend exams", done: false }
+    ];
+
+    let allNotices = [];
+    let relevantOnly = false;
+    let timerId = null;
+
+    function isRelevant(text) {
+      const lower = text.toLowerCase();
+      return KEYWORDS.some(k => lower.includes(k));
+    }
+
+    function setStatus(state, message) {
+      const dot = document.getElementById("statusDot");
+      dot.className = "status-dot " + (state === "ok" ? "ok" : state === "err" ? "err" : "");
+      document.getElementById("statusText").textContent = message;
+    }
+
+    function updateTimestamp(ts) {
+      const d = ts ? new Date(ts) : new Date();
+      document.getElementById("lastChecked").textContent = "Last checked: " + d.toLocaleString();
+    }
+
+    async function fetchViaProxies(targetUrl) {
+      const proxies = [
+        url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+        url => `https://corsproxy.io/?${encodeURIComponent(url)}`
+      ];
+      for (const build of proxies) {
+        try {
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 12000);
+          const res = await fetch(build(targetUrl), { signal: controller.signal });
+          clearTimeout(timeout);
+          if (res.ok) {
+            const text = await res.text();
+            if (text && text.length > 200) return text;
+          }
+        } catch (e) {
+          // try next proxy
+        }
+      }
+      throw new Error("Unable to reach proxy");
+    }
+
+    function parseNoticesFromHtml(html, baseUrl, sourceLabel) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, "text/html");
+      const candidates = [];
+      const seen = new Set();
+
+      const selectors = "marquee a, marquee li, marquee p, .news a, li a, p a, td a, li";
+      doc.querySelectorAll(selectors).forEach(el => {
+        const raw = (el.textContent || "").replace(/\s+/g, " ").trim();
+        if (raw.length < 22 || raw.length > 420) return;
+        const lower = raw.toLowerCase();
+        if (lower.includes("copyright") || lower.includes("home about") || lower.includes("skip to")) return;
+        const key = lower.slice(0, 90);
+        if (seen.has(key)) return;
+        seen.add(key);
+
+        let href = baseUrl;
+        const anchor = el.tagName === "A" ? el : el.querySelector("a");
+        if (anchor && anchor.getAttribute("href")) {
+          const h = anchor.getAttribute("href").trim();
+          if (h.startsWith("http")) href = h;
+          else if (!h.startsWith("javascript:") && !h.startsWith("#")) {
+            href = baseUrl.replace(/\/$/, "") + "/" + h.replace(/^\//, "");
+          }
+        }
+
+        candidates.push({ text: raw, url: href, source: sourceLabel });
+      });
+
+      return candidates;
+    }
+
+    async function checkUpdates() {
+      const btn = document.getElementById("refreshBtn");
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+      setStatus("loading", "Fetching live notices from ideunom.ac.in...");
+
+      try {
+        const [homeHtml, annHtml] = await Promise.allSettled([
+          fetchViaProxies("http://www.ideunom.ac.in/"),
+          fetchViaProxies("http://ideunom.ac.in/announcement.php")
+        ]);
+
+        let merged = [];
+        if (homeHtml.status === "fulfilled") {
+          merged = merged.concat(parseNoticesFromHtml(homeHtml.value, "http://www.ideunom.ac.in/", "ideunom.ac.in"));
+        }
+        if (annHtml.status === "fulfilled") {
+          merged = merged.concat(parseNoticesFromHtml(annHtml.value, "http://ideunom.ac.in/", "announcement.php"));
+        }
+
+        const unique = [];
+        const seen = new Set();
+        for (const item of merged) {
+          const k = item.text.toLowerCase().slice(0, 85);
+          if (!seen.has(k)) {
+            seen.add(k);
+            unique.push(item);
+          }
+        }
+
+        if (unique.length > 0) {
+          unique.sort((a, b) => (isRelevant(b.text) ? 1 : 0) - (isRelevant(a.text) ? 1 : 0));
+          allNotices = unique.slice(0, 60);
+          const payload = { timestamp: Date.now(), notices: allNotices };
+          localStorage.setItem(STORAGE_KEYS.CACHE, JSON.stringify(payload));
+          setStatus("ok", `Live sync successful • ${allNotices.length} notices loaded from UNOM IDE`);
+          updateTimestamp(payload.timestamp);
+        } else {
+          throw new Error("No notices parsed");
+        }
+      } catch (err) {
+        const cached = localStorage.getItem(STORAGE_KEYS.CACHE);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          allNotices = parsed.notices || DEFAULT_FALLBACK_NOTICES;
+          setStatus("err", "Live proxy busy – showing last cached UNOM IDE notices. Use direct links on the right.");
+          updateTimestamp(parsed.timestamp);
+        } else {
+          allNotices = DEFAULT_FALLBACK_NOTICES;
+          setStatus("err", "Live proxy blocked/offline – showing baseline updates (04 Dec 2026). Use direct links on the right.");
+          updateTimestamp(Date.now());
+        }
+      } finally {
+        renderFeed();
+        btn.disabled = false;
+        btn.textContent = "Check Updates Now";
+      }
+    }
+
+    function renderFeed() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = document.getElementById("feedList");
+      const filtered = allNotices.filter(n => {
+        if (relevantOnly && !isRelevant(n.text)) return false;
+        if (q && !n.text.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("feedCount").textContent = `${filtered.length} notices`;
+      if (filtered.length === 0) {
+        list.innerHTML = `<li class="feed-item">No notices match your current filter.</li>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(n => {
+        const rel = isRelevant(n.text);
+        return `
+          <li class="feed-item ${rel ? "highlight" : ""}">
+            <div>${escapeHtml(n.text)}</div>
+            <div class="feed-meta">
+              ${rel ? `<span class="badge">B.Com / Exam Match</span>` : ""}
+              <span>Source: ${escapeHtml(n.source)}</span>
+              <span>•</span>
+              <a href="${escapeAttr(n.url)}" target="_blank" rel="noopener">Open Official Link ↗</a>
+            </div>
+          </li>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;");
+    }
+
+    // Arrear Tracker
+    function loadArrears() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.ARREARS);
+        return saved ? JSON.parse(saved) : DEFAULT_ARREARS;
+      } catch { return DEFAULT_ARREARS; }
+    }
+    function saveArrears(arr) {
+      localStorage.setItem(STORAGE_KEYS.ARREARS, JSON.stringify(arr));
+      renderArrears();
+    }
+    function renderArrears() {
+      const arr = loadArrears();
+      const pending = arr.filter(x => !x.cleared).length;
+      const badge = document.getElementById("arrearCount");
+      badge.textContent = pending === 0 ? "All Cleared" : `${pending} Pending`;
+      badge.className = "badge " + (pending === 0 ? "success" : "warn");
+      const container = document.getElementById("arrearList");
+      if (arr.length === 0) {
+        container.innerHTML = `<div class="note">No arrear papers listed.</div>`;
+        return;
+      }
+      container.innerHTML = arr.map((item, idx) => `
+        <div class="arrear-row ${item.cleared ? "cleared" : ""}">
+          <div>
+            <div class="arrear-title">
+              ${item.code ? `<span class="arrear-code">${escapeHtml(item.code)}</span>` : ""}
+              <strong>${escapeHtml(item.name)}</strong>
+            </div>
+            ${item.meta ? `<span class="arrear-sub">${escapeHtml(item.meta)}</span>` : ""}
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button class="small-btn" onclick="toggleArrear(${idx})">${item.cleared ? "Undo" : "Cleared"}</button>
+            <button class="small-btn" onclick="deleteArrear(${idx})" style="color:#991b1b;">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    window.toggleArrear = idx => {
+      const arr = loadArrears();
+      arr[idx].cleared = !arr[idx].cleared;
+      saveArrears(arr);
+    };
+    window.deleteArrear = idx => {
+      const arr = loadArrears();
+      arr.splice(idx, 1);
+      saveArrears(arr);
+    };
+
+    // Checklist
+    function loadChecklist() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.CHECKLIST)) || DEFAULT_CHECKLIST;
+      } catch { return DEFAULT_CHECKLIST; }
+    }
+    function saveChecklist(items) {
+      localStorage.setItem(STORAGE_KEYS.CHECKLIST, JSON.stringify(items));
+      renderChecklist();
+    }
+    function renderChecklist() {
+      const items = loadChecklist();
+      const done = items.filter(i => i.done).length;
+      document.getElementById("checkProgress").textContent = `${done}/${items.length}`;
+      document.getElementById("checklist").innerHTML = items.map((item, idx) => `
+        <div class="checklist-item ${item.done ? "done" : ""}">
+          <input type="checkbox" id="${item.id}" ${item.done ? "checked" : ""} onchange="toggleCheck(${idx})" />
+          <label for="${item.id}" style="cursor:pointer;">${escapeHtml(item.text)}</label>
+        </div>
+      `).join("");
+    }
+    window.toggleCheck = idx => {
+      const items = loadChecklist();
+      items[idx].done = !items[idx].done;
+      saveChecklist(items);
+    };
+
+    function setupTimer() {
+      if (timerId) clearInterval(timerId);
+      const ms = parseInt(document.getElementById("refreshInterval").value, 10);
+      if (ms > 0) {
+        timerId = setInterval(checkUpdates, ms);
+      }
+    }
+
+    // Event Listeners
+    document.getElementById("refreshBtn").addEventListener("click", checkUpdates);
+    document.getElementById("refreshInterval").addEventListener("change", setupTimer);
+    document.getElementById("searchInput").addEventListener("input", renderFeed);
+    document.getElementById("relevantOnlyBtn").addEventListener("click", e => {
+      relevantOnly = !relevantOnly;
+      e.target.textContent = `Relevant Only: ${relevantOnly ? "ON" : "OFF"}`;
+      renderFeed();
+    });
+    document.getElementById("addArrearBtn").addEventListener("click", () => {
+      const input = document.getElementById("arrearInput");
+      const val = input.value.trim();
+      if (!val) return;
+      const arr = loadArrears();
+      arr.push({ code: "", name: val, meta: "Added manually", cleared: false });
+      input.value = "";
+      saveArrears(arr);
+    });
+    document.getElementById("arrearInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("addArrearBtn").click();
+    });
+    document.getElementById("openAllBtn").addEventListener("click", () => {
+      [
+        "http://www.ideunom.ac.in/",
+        "https://exam.unom.ac.in/idedata/idetimetableug.asp",
+        "https://exam.unom.ac.in/ideugexam/login.asp",
+        "https://egovernance.unom.ac.in/iderslt/"
+      ].forEach(u => window.open(u, "_blank", "noopener"));
+    });
+
+    // Init
+    renderArrears();
+    renderChecklist();
+    setupTimer();
+    checkUpdates();
+  </script>
+</body>
+</html>
